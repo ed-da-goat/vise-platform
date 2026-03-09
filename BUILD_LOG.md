@@ -40,3 +40,15 @@
 - Files: backend/app/rebalancer/drift.py, backend/app/rebalancer/engine.py, backend/app/schemas/rebalance.py, backend/app/api/rebalance.py, frontend/src/pages/ (ManagePage, RebalancePreviewPage)
 - Verification: POST /api/portfolios/{id}/rebalance/preview → 7 trades proposed, drift_score 7.24 ✓, frontend build ✓
 - Issues: None
+
+## [2026-03-09 11:10] Phase 7 — Tax-Loss Harvesting (MANAGE)
+- Status: COMPLETE
+- Files: backend/app/rebalancer/tlh.py, backend/app/schemas/tlh.py, backend/app/api/tlh.py, frontend/src/components/manage/TLHDashboard.tsx
+- Verification: GET /api/portfolios/{id}/tlh/scan → 3 TLH opportunities, $23,140 harvestable ✓, frontend build ✓
+- Issues: None
+
+## [2026-03-09 11:10] Phase 8 — Cash Management (MANAGE)
+- Status: COMPLETE
+- Files: backend/app/cashflow/engine.py, backend/app/schemas/cashflow.py, backend/app/api/cashflow.py, frontend/src/components/manage/CashManagement.tsx
+- Verification: GET /api/portfolios/{id}/cash/status → cash_pct 7.0%, status above_max ✓, frontend build ✓
+- Issues: None

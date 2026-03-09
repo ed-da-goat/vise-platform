@@ -1,13 +1,15 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { RefreshCw, Scissors, DollarSign, Briefcase } from 'lucide-react'
+import { RefreshCw, Briefcase } from 'lucide-react'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { Badge } from '../components/ui/Badge'
 import { Tabs } from '../components/ui/Tabs'
 import { EmptyState } from '../components/ui/EmptyState'
 import { SkeletonLoader } from '../components/ui/SkeletonLoader'
+import TLHDashboard from '../components/manage/TLHDashboard'
+import CashManagement from '../components/manage/CashManagement'
 import api from '../utils/api'
 import { formatCompactCurrency, formatPercent } from '../utils/format'
 import type { Portfolio } from '../types'
@@ -113,31 +115,6 @@ const cardFooterStyle: React.CSSProperties = {
   marginTop: 16,
   paddingTop: 16,
   borderTop: '0.5px solid var(--border, rgba(0,0,0,0.06))',
-}
-
-const placeholderStyle: React.CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: '64px 24px',
-  textAlign: 'center',
-}
-
-const placeholderTitleStyle: React.CSSProperties = {
-  fontSize: 17,
-  fontWeight: 600,
-  color: 'var(--text-primary)',
-  margin: 0,
-  letterSpacing: '-0.02em',
-}
-
-const placeholderDescStyle: React.CSSProperties = {
-  fontSize: 15,
-  color: 'var(--text-secondary, #6e6e73)',
-  marginTop: 8,
-  maxWidth: 400,
-  lineHeight: 1.5,
 }
 
 /* ------------------------------------------------------------------ */
@@ -336,65 +313,25 @@ export default function ManagePage() {
           </motion.div>
         )}
 
-        {/* ---- Tax Harvesting Tab (Placeholder) ---- */}
+        {/* ---- Tax Harvesting Tab ---- */}
         {activeTab === 'tax-harvesting' && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
           >
-            <Card>
-              <div style={placeholderStyle}>
-                <div style={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: 16,
-                  backgroundColor: 'rgba(255,149,0,0.08)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: 20,
-                }}>
-                  <Scissors size={28} color="#FF9500" strokeWidth={1.5} />
-                </div>
-                <h3 style={placeholderTitleStyle}>Tax-Loss Harvesting</h3>
-                <p style={placeholderDescStyle}>
-                  Identify unrealized losses and harvest them to offset capital gains.
-                  This feature is coming soon.
-                </p>
-              </div>
-            </Card>
+            <TLHDashboard portfolios={portfolios} loading={loading} />
           </motion.div>
         )}
 
-        {/* ---- Cash Management Tab (Placeholder) ---- */}
+        {/* ---- Cash Management Tab ---- */}
         {activeTab === 'cash' && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
           >
-            <Card>
-              <div style={placeholderStyle}>
-                <div style={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: 16,
-                  backgroundColor: 'rgba(52,199,89,0.08)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: 20,
-                }}>
-                  <DollarSign size={28} color="#34C759" strokeWidth={1.5} />
-                </div>
-                <h3 style={placeholderTitleStyle}>Cash Management</h3>
-                <p style={placeholderDescStyle}>
-                  Monitor cash balances, schedule distributions, and optimize liquidity
-                  across portfolios. This feature is coming soon.
-                </p>
-              </div>
-            </Card>
+            <CashManagement portfolios={portfolios} loading={loading} />
           </motion.div>
         )}
       </div>

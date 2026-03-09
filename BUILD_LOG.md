@@ -28,3 +28,9 @@
 - Files: frontend/src/components/charts/ (DonutChart, ScoreGauge, AllocationBar, ComparisonBar, PerformanceLine, HoldingsTable, AllocationTable, TaxImpactChart, CashFlowChart, RebalanceWaterfall), frontend/src/pages/ChartDemo.tsx
 - Verification: npm run build ✓ (900KB JS with Recharts+D3), ChartDemo page at /charts
 - Issues: Large bundle (expected with Recharts+D3)
+
+## [2026-03-09 10:30] Phase 5 — Portfolio Construction (BUILD)
+- Status: COMPLETE
+- Files: backend/app/portfolio/engine.py, backend/app/schemas/portfolios.py, backend/app/api/portfolios.py, backend/app/api/models.py, backend/seed.py (portfolios+ETF+TLH pairs), frontend/src/pages/ (PortfoliosPage, PortfolioDetailPage, PortfolioBuilderPage, ModelPortfoliosPage)
+- Verification: GET /api/portfolios → 5 portfolios ✓, GET /api/models → 5 models ✓, POST /api/portfolios/construct → allocations ✓, frontend build ✓
+- Issues: None

@@ -8,6 +8,10 @@ import ClientsPage from './pages/ClientsPage'
 import ClientDetailPage from './pages/ClientDetailPage'
 import SettingsPage from './pages/SettingsPage'
 import ChartDemo from './pages/ChartDemo'
+import PortfoliosPage from './pages/PortfoliosPage'
+import PortfolioDetailPage from './pages/PortfolioDetailPage'
+import PortfolioBuilderPage from './pages/PortfolioBuilderPage'
+import ModelPortfoliosPage from './pages/ModelPortfoliosPage'
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -31,6 +35,10 @@ export default function App() {
           <Route path="/" element={<PageTransition><Dashboard /></PageTransition>} />
           <Route path="/clients" element={<PageTransition><ClientsPage /></PageTransition>} />
           <Route path="/clients/:id" element={<PageTransition><ClientDetailPage /></PageTransition>} />
+          <Route path="/portfolios" element={<PageTransition><PortfoliosPage /></PageTransition>} />
+          <Route path="/portfolios/new" element={<PageTransition><PortfolioBuilderPage /></PageTransition>} />
+          <Route path="/portfolios/:id" element={<PageTransition><PortfolioDetailPage /></PageTransition>} />
+          <Route path="/models" element={<PageTransition><ModelPortfoliosPage /></PageTransition>} />
           <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
           <Route path="/charts" element={<PageTransition><ChartDemo /></PageTransition>} />
         </Routes>

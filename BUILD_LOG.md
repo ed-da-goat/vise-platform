@@ -34,3 +34,9 @@
 - Files: backend/app/portfolio/engine.py, backend/app/schemas/portfolios.py, backend/app/api/portfolios.py, backend/app/api/models.py, backend/seed.py (portfolios+ETF+TLH pairs), frontend/src/pages/ (PortfoliosPage, PortfolioDetailPage, PortfolioBuilderPage, ModelPortfoliosPage)
 - Verification: GET /api/portfolios → 5 portfolios ✓, GET /api/models → 5 models ✓, POST /api/portfolios/construct → allocations ✓, frontend build ✓
 - Issues: None
+
+## [2026-03-09 10:50] Phase 6 — Rebalancing Engine (MANAGE)
+- Status: COMPLETE
+- Files: backend/app/rebalancer/drift.py, backend/app/rebalancer/engine.py, backend/app/schemas/rebalance.py, backend/app/api/rebalance.py, frontend/src/pages/ (ManagePage, RebalancePreviewPage)
+- Verification: POST /api/portfolios/{id}/rebalance/preview → 7 trades proposed, drift_score 7.24 ✓, frontend build ✓
+- Issues: None

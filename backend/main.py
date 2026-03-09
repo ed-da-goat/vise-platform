@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import clients, documents, dashboard, users
 from app.api import portfolios as portfolios_api, models as models_api
+from app.api import rebalance as rebalance_api
 
 app = FastAPI(
     title="VISE Platform API",
@@ -24,6 +25,7 @@ app.include_router(dashboard.router)
 app.include_router(users.router)
 app.include_router(portfolios_api.router)
 app.include_router(models_api.router)
+app.include_router(rebalance_api.router)
 
 
 @app.get("/api/health")

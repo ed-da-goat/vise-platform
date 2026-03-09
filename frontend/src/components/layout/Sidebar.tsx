@@ -4,8 +4,6 @@ import {
   Users,
   Briefcase,
   RefreshCw,
-  Scissors,
-  DollarSign,
   GitCompare,
   FileText,
   Zap,
@@ -38,9 +36,7 @@ const navSections: NavSection[] = [
   {
     title: 'Manage',
     items: [
-      { label: 'Rebalance', path: '/manage/rebalance', icon: RefreshCw },
-      { label: 'Tax Harvesting', path: '/manage/tax-harvesting', icon: Scissors },
-      { label: 'Cash Management', path: '/manage/cash', icon: DollarSign },
+      { label: 'Manage', path: '/manage', icon: RefreshCw },
     ],
   },
   {

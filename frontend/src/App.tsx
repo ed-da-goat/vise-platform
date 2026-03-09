@@ -12,6 +12,8 @@ import PortfoliosPage from './pages/PortfoliosPage'
 import PortfolioDetailPage from './pages/PortfolioDetailPage'
 import PortfolioBuilderPage from './pages/PortfolioBuilderPage'
 import ModelPortfoliosPage from './pages/ModelPortfoliosPage'
+import ManagePage from './pages/ManagePage'
+import RebalancePreviewPage from './pages/RebalancePreviewPage'
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -39,6 +41,8 @@ export default function App() {
           <Route path="/portfolios/new" element={<PageTransition><PortfolioBuilderPage /></PageTransition>} />
           <Route path="/portfolios/:id" element={<PageTransition><PortfolioDetailPage /></PageTransition>} />
           <Route path="/models" element={<PageTransition><ModelPortfoliosPage /></PageTransition>} />
+          <Route path="/manage" element={<PageTransition><ManagePage /></PageTransition>} />
+          <Route path="/manage/rebalance/:id" element={<PageTransition><RebalancePreviewPage /></PageTransition>} />
           <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
           <Route path="/charts" element={<PageTransition><ChartDemo /></PageTransition>} />
         </Routes>

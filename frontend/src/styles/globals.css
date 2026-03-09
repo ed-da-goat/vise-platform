@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+
+  /* Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f7;
+  --bg-tertiary: #fbfbfd;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --accent: #0071e3;
+  --accent-hover: #0077ED;
+  --accent-subtle: rgba(0,113,227,0.1);
+  --success: #34C759;
+  --warning: #FF9500;
+  --destructive: #FF3B30;
+  --border: rgba(0,0,0,0.08);
+  --divider: #f0f0f0;
+  --frosted-bg: rgba(255,255,255,0.72);
+  --financial-positive: #34C759;
+  --financial-negative: #FF3B30;
+
+  /* Asset class colors */
+  --color-equity: #0071e3;
+  --color-fixed-income: #5856D6;
+  --color-cash: #34C759;
+  --color-alternatives: #FF9500;
+  --color-real-estate: #AF52DE;
+  --color-commodity: #FF6B35;
+  --color-crypto: #5AC8FA;
+  --color-other: #86868b;
+
+  /* Spacing */
+  --space-base: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 980px;
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --topbar-height: 52px;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #000000;
+  --bg-secondary: #1c1c1e;
+  --bg-tertiary: #2c2c2e;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #86868b;
+  --border: rgba(255,255,255,0.1);
+  --divider: #38383a;
+  --frosted-bg: rgba(28,28,30,0.72);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  padding: 24px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Score gradient colors */
+.score-critical { color: #FF3B30; }
+.score-poor { color: #FF6B35; }
+.score-fair { color: #FF9500; }
+.score-good { color: #30D158; }
+.score-excellent { color: #34C759; }

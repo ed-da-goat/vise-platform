@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import ClientsPage from './pages/ClientsPage'
 import ClientDetailPage from './pages/ClientDetailPage'
 import SettingsPage from './pages/SettingsPage'
+import ChartDemo from './pages/ChartDemo'
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/clients" element={<PageTransition><ClientsPage /></PageTransition>} />
           <Route path="/clients/:id" element={<PageTransition><ClientDetailPage /></PageTransition>} />
           <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
+          <Route path="/charts" element={<PageTransition><ChartDemo /></PageTransition>} />
         </Routes>
       </AppLayout>
     </ThemeProvider>

@@ -22,3 +22,9 @@
 - Files: backend/app/schemas/ (clients, users, common), backend/app/api/ (clients, documents, dashboard, users), backend/seed.py, frontend/src/pages/ (Dashboard, ClientsPage, ClientDetailPage, SettingsPage), frontend/src/App.tsx
 - Verification: GET /api/clients → 15 clients ✓, GET /api/dashboard/stats → {total_clients:15, total_aum:28525000} ✓, frontend build ✓
 - Issues: None
+
+## [2026-03-09 10:00] Phase 4 — Chart Components
+- Status: COMPLETE
+- Files: frontend/src/components/charts/ (DonutChart, ScoreGauge, AllocationBar, ComparisonBar, PerformanceLine, HoldingsTable, AllocationTable, TaxImpactChart, CashFlowChart, RebalanceWaterfall), frontend/src/pages/ChartDemo.tsx
+- Verification: npm run build ✓ (900KB JS with Recharts+D3), ChartDemo page at /charts
+- Issues: Large bundle (expected with Recharts+D3)

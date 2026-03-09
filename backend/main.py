@@ -6,6 +6,8 @@ from app.api import portfolios as portfolios_api, models as models_api
 from app.api import rebalance as rebalance_api
 from app.api import tlh as tlh_api, cashflow as cashflow_api
 from app.api import analytics as analytics_api
+from app.api import questionnaires as questionnaires_api
+from app.api import workflows as workflows_api
 
 app = FastAPI(
     title="VISE Platform API",
@@ -31,6 +33,8 @@ app.include_router(rebalance_api.router)
 app.include_router(tlh_api.router)
 app.include_router(cashflow_api.router)
 app.include_router(analytics_api.router)
+app.include_router(questionnaires_api.router)
+app.include_router(workflows_api.router)
 
 
 @app.get("/api/health")

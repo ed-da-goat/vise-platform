@@ -17,6 +17,9 @@ import RebalancePreviewPage from './pages/RebalancePreviewPage'
 import XRayPage from './pages/XRayPage'
 import ComparisonsPage from './pages/ComparisonsPage'
 import ReportsPage from './pages/ReportsPage'
+import OnboardingPage from './pages/OnboardingPage'
+import QuestionnairePage from './pages/QuestionnairePage'
+import WorkflowsPage from './pages/WorkflowsPage'
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -50,6 +53,9 @@ export default function App() {
           <Route path="/comparisons" element={<PageTransition><ComparisonsPage /></PageTransition>} />
           <Route path="/comparisons/new" element={<PageTransition><ComparisonsPage /></PageTransition>} />
           <Route path="/reports" element={<PageTransition><ReportsPage /></PageTransition>} />
+          <Route path="/onboarding/:clientId" element={<PageTransition><OnboardingPage /></PageTransition>} />
+          <Route path="/onboarding/:clientId/questionnaire" element={<PageTransition><QuestionnairePage /></PageTransition>} />
+          <Route path="/workflows" element={<PageTransition><WorkflowsPage /></PageTransition>} />
           <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
           <Route path="/charts" element={<PageTransition><ChartDemo /></PageTransition>} />
         </Routes>

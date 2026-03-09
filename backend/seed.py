@@ -28,6 +28,10 @@ from app.models.base import (
     ModelPortfolio,
     ETFConstituentMap,
     TLHReplacementPair,
+    QuestionnaireTemplate,
+    RiskQuestionnaire,
+    Workflow,
+    TriggerType,
 )
 
 # Fixed UUIDs so seed is idempotent and can be referenced by other seed scripts
@@ -1257,9 +1261,277 @@ def seed_tlh_replacement_pairs():
         db.close()
 
 
+DEFAULT_TEMPLATE_ID = uuid.UUID("e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b")
+
+
+def seed_questionnaires():
+    """Seed default risk questionnaire template and 2 completed questionnaires."""
+    from datetime import datetime as dt, timezone
+
+    db = SessionLocal()
+    try:
+        existing = db.query(QuestionnaireTemplate).count()
+        if existing > 0:
+            print(f"Questionnaire templates already exist ({existing}), skipping.")
+            return
+
+        questions = [
+            {
+                "id": 1,
+                "text": "What is your primary investment goal?",
+                "options": [
+                    {"value": 1, "label": "Capital preservation"},
+                    {"value": 3, "label": "Income generation"},
+                    {"value": 5, "label": "Balanced growth and income"},
+                    {"value": 8, "label": "Aggressive growth"},
+                    {"value": 10, "label": "Maximum growth"},
+                ],
+            },
+            {
+                "id": 2,
+                "text": "What is your investment time horizon?",
+                "options": [
+                    {"value": 1, "label": "Less than 1 year"},
+                    {"value": 3, "label": "1-3 years"},
+                    {"value": 5, "label": "3-5 years"},
+                    {"value": 8, "label": "5-10 years"},
+                    {"value": 10, "label": "10+ years"},
+                ],
+            },
+            {
+                "id": 3,
+                "text": "How would you react to a 20% portfolio decline?",
+                "options": [
+                    {"value": 1, "label": "Sell everything immediately"},
+                    {"value": 3, "label": "Sell some positions"},
+                    {"value": 5, "label": "Hold steady and wait"},
+                    {"value": 8, "label": "Buy more at lower prices"},
+                    {"value": 10, "label": "Buy aggressively"},
+                ],
+            },
+            {
+                "id": 4,
+                "text": "What portion of your income can you save monthly?",
+                "options": [
+                    {"value": 2, "label": "Less than 5%"},
+                    {"value": 4, "label": "5-10%"},
+                    {"value": 6, "label": "10-20%"},
+                    {"value": 8, "label": "20-30%"},
+                    {"value": 10, "label": "More than 30%"},
+                ],
+            },
+            {
+                "id": 5,
+                "text": "How familiar are you with investing?",
+                "options": [
+                    {"value": 2, "label": "Novice"},
+                    {"value": 4, "label": "Basic understanding"},
+                    {"value": 6, "label": "Moderate experience"},
+                    {"value": 8, "label": "Advanced"},
+                    {"value": 10, "label": "Expert"},
+                ],
+            },
+            {
+                "id": 6,
+                "text": "What is your current age bracket?",
+                "options": [
+                    {"value": 2, "label": "65 or older"},
+                    {"value": 4, "label": "55-64"},
+                    {"value": 6, "label": "45-54"},
+                    {"value": 8, "label": "35-44"},
+                    {"value": 10, "label": "Under 35"},
+                ],
+            },
+            {
+                "id": 7,
+                "text": "Do you have an emergency fund covering 6+ months of expenses?",
+                "options": [
+                    {"value": 3, "label": "No"},
+                    {"value": 5, "label": "Partially funded"},
+                    {"value": 8, "label": "Yes, fully funded"},
+                ],
+            },
+            {
+                "id": 8,
+                "text": "How important is tax efficiency in your portfolio?",
+                "options": [
+                    {"value": 2, "label": "Not important"},
+                    {"value": 5, "label": "Somewhat important"},
+                    {"value": 8, "label": "Very important"},
+                ],
+            },
+            {
+                "id": 9,
+                "text": "What level of portfolio volatility can you tolerate?",
+                "options": [
+                    {"value": 2, "label": "Very low — I want minimal fluctuations"},
+                    {"value": 4, "label": "Low — small ups and downs are okay"},
+                    {"value": 6, "label": "Moderate — I can handle some swings"},
+                    {"value": 8, "label": "High — I accept significant volatility"},
+                    {"value": 10, "label": "Very high — I can stomach large drops"},
+                ],
+            },
+            {
+                "id": 10,
+                "text": "Do you have other significant sources of income besides your primary job?",
+                "options": [
+                    {"value": 3, "label": "No"},
+                    {"value": 5, "label": "Some additional income"},
+                    {"value": 8, "label": "Yes, substantial additional income"},
+                ],
+            },
+        ]
+
+        template = QuestionnaireTemplate(
+            id=DEFAULT_TEMPLATE_ID,
+            name="Standard Risk Assessment",
+            description="10-question risk tolerance questionnaire for new client onboarding. Scores are normalized to a 1-100 scale and mapped to one of five risk profiles.",
+            questions=questions,
+            scoring_logic={
+                "method": "sum_normalize",
+                "max_possible": 94,
+                "ranges": {
+                    "conservative": [1, 20],
+                    "moderate_conservative": [21, 40],
+                    "moderate": [41, 60],
+                    "moderate_aggressive": [61, 80],
+                    "aggressive": [81, 100],
+                },
+            },
+            is_default=True,
+        )
+        db.add(template)
+        db.commit()
+        print("Seeded default questionnaire template (10 questions).")
+
+        # ── Seed 2 completed risk questionnaires ────────────────────────
+        clients = db.query(Client).all()
+        client_map = {f"{c.first_name} {c.last_name}": c for c in clients}
+
+        # James Crawford — moderate_aggressive (score 72)
+        crawford = client_map.get("James Crawford")
+        if crawford:
+            rq1 = RiskQuestionnaire(
+                id=uuid.uuid4(),
+                client_id=crawford.id,
+                responses={
+                    "1": 8,   # Aggressive growth
+                    "2": 10,  # 10+ years
+                    "3": 8,   # Buy more
+                    "4": 6,   # 10-20%
+                    "5": 6,   # Moderate experience
+                    "6": 8,   # 35-44
+                    "7": 8,   # Yes
+                    "8": 8,   # Very important
+                    "9": 8,   # High
+                    "10": 5,  # Some
+                },
+                calculated_score=72,
+                risk_profile=RiskProfile.moderate_aggressive,
+                completed_at=dt(2026, 1, 15, 14, 30, tzinfo=timezone.utc),
+            )
+            db.add(rq1)
+
+        # Patricia Nguyen — moderate (score 45)
+        nguyen = client_map.get("Patricia Nguyen")
+        if nguyen:
+            rq2 = RiskQuestionnaire(
+                id=uuid.uuid4(),
+                client_id=nguyen.id,
+                responses={
+                    "1": 5,   # Balanced growth
+                    "2": 5,   # 3-5 years
+                    "3": 5,   # Hold steady
+                    "4": 4,   # 5-10%
+                    "5": 4,   # Basic
+                    "6": 6,   # 45-54
+                    "7": 5,   # Partially
+                    "8": 5,   # Somewhat
+                    "9": 4,   # Low
+                    "10": 3,  # No
+                },
+                calculated_score=45,
+                risk_profile=RiskProfile.moderate,
+                completed_at=dt(2026, 2, 3, 10, 0, tzinfo=timezone.utc),
+            )
+            db.add(rq2)
+
+        db.commit()
+        print("Seeded 2 completed risk questionnaires.")
+    finally:
+        db.close()
+
+
+def seed_workflows():
+    """Seed 4 pre-built workflow templates."""
+    db = SessionLocal()
+    try:
+        existing = db.query(Workflow).count()
+        if existing > 0:
+            print(f"Workflows already exist ({existing}), skipping.")
+            return
+
+        workflows = [
+            Workflow(
+                id=uuid.uuid4(),
+                name="Daily TLH Scan",
+                description="Run tax-loss harvesting scan on all active portfolios every weekday morning.",
+                trigger_type=TriggerType.schedule,
+                trigger_config={"cron": "0 9 * * 1-5"},
+                steps=[{"action": "tlh_scan", "config": {}}],
+                is_active=True,
+                created_by=ED_USER_ID,
+            ),
+            Workflow(
+                id=uuid.uuid4(),
+                name="Weekly Drift Check",
+                description="Check all portfolios for drift exceeding 5% every Monday morning.",
+                trigger_type=TriggerType.schedule,
+                trigger_config={"cron": "0 8 * * 1"},
+                steps=[{"action": "drift_check", "config": {"threshold": 5.0}}],
+                is_active=True,
+                created_by=ED_USER_ID,
+            ),
+            Workflow(
+                id=uuid.uuid4(),
+                name="Quarterly Review",
+                description="Generate X-Ray analysis and log activity for all active clients at the start of each quarter.",
+                trigger_type=TriggerType.schedule,
+                trigger_config={"cron": "0 9 1 1,4,7,10 *"},
+                steps=[
+                    {"action": "generate_xray", "config": {}},
+                    {"action": "log_activity", "config": {"action": "quarterly_review"}},
+                ],
+                is_active=True,
+                created_by=ED_USER_ID,
+            ),
+            Workflow(
+                id=uuid.uuid4(),
+                name="Cash Low Alert",
+                description="Monitor portfolios for cash levels below minimum band and log alerts.",
+                trigger_type=TriggerType.event,
+                trigger_config={"event": "cash_below_min"},
+                steps=[
+                    {"action": "cash_check", "config": {}},
+                    {"action": "log_activity", "config": {"action": "cash_alert"}},
+                ],
+                is_active=True,
+                created_by=ED_USER_ID,
+            ),
+        ]
+
+        db.add_all(workflows)
+        db.commit()
+        print("Seeded 4 workflow templates.")
+    finally:
+        db.close()
+
+
 if __name__ == "__main__":
     seed()
     seed_model_portfolios()
     seed_portfolios()
     seed_etf_constituents()
     seed_tlh_replacement_pairs()
+    seed_questionnaires()
+    seed_workflows()

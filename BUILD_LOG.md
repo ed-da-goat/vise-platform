@@ -58,3 +58,15 @@
 - Files: backend/app/analytics/ (xray.py, comparison.py), backend/app/reports/generator.py, backend/app/schemas/analytics.py, backend/app/api/analytics.py, frontend/src/pages/ (XRayPage, ComparisonsPage, ReportsPage)
 - Verification: GET /api/portfolios/{id}/xray → score 71, 7 talking points ✓, frontend build ✓
 - Issues: None
+
+## [2026-03-09 11:50] Phase 10 — Risk Tolerance + Onboarding
+- Status: COMPLETE
+- Files: backend/app/schemas/questionnaire.py, backend/app/api/questionnaires.py, backend/seed.py (questionnaire template + 2 completed), frontend/src/pages/ (QuestionnairePage, OnboardingPage)
+- Verification: GET /api/questionnaires/templates → 1 template (10 questions) ✓, frontend build ✓
+- Issues: None
+
+## [2026-03-09 11:50] Phase 11 — Workflow Automations
+- Status: COMPLETE
+- Files: backend/app/schemas/workflows.py, backend/app/services/workflow_engine.py, backend/app/api/workflows.py, backend/seed.py (4 workflow templates), frontend/src/pages/WorkflowsPage.tsx
+- Verification: GET /api/workflows → 4 workflows ✓, POST /api/workflows/{id}/run → completed ✓, frontend build ✓
+- Issues: None

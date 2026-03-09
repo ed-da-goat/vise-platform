@@ -10,3 +10,9 @@
 - Files: backend/ scaffolding (main.py, db/, models/, api/, alembic), frontend/ scaffolding (Vite+React+TS+Tailwind), 18 UI components, 3 layout components, theme store, app store, types, utils
 - Verification: npx tsc -b ✓, npm run build ✓ (364KB JS, 9KB CSS), backend imports ✓
 - Issues: None
+
+## [2026-03-09 09:30] Phase 2 — Database + Migrations
+- Status: COMPLETE
+- Files: backend/app/models/base.py (23 models, all enums), alembic/versions/ac6caa0a2275_initial_schema.py
+- Verification: python -c "from app.models import *" ✓, alembic upgrade head ✓, 24 tables in PostgreSQL ✓
+- Issues: None

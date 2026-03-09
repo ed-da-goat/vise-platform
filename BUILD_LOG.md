@@ -52,3 +52,9 @@
 - Files: backend/app/cashflow/engine.py, backend/app/schemas/cashflow.py, backend/app/api/cashflow.py, frontend/src/components/manage/CashManagement.tsx
 - Verification: GET /api/portfolios/{id}/cash/status → cash_pct 7.0%, status above_max ✓, frontend build ✓
 - Issues: None
+
+## [2026-03-09 11:30] Phase 9 — Explain Engine + Reporting
+- Status: COMPLETE
+- Files: backend/app/analytics/ (xray.py, comparison.py), backend/app/reports/generator.py, backend/app/schemas/analytics.py, backend/app/api/analytics.py, frontend/src/pages/ (XRayPage, ComparisonsPage, ReportsPage)
+- Verification: GET /api/portfolios/{id}/xray → score 71, 7 talking points ✓, frontend build ✓
+- Issues: None

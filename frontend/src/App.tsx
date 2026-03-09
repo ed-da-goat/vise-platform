@@ -14,6 +14,9 @@ import PortfolioBuilderPage from './pages/PortfolioBuilderPage'
 import ModelPortfoliosPage from './pages/ModelPortfoliosPage'
 import ManagePage from './pages/ManagePage'
 import RebalancePreviewPage from './pages/RebalancePreviewPage'
+import XRayPage from './pages/XRayPage'
+import ComparisonsPage from './pages/ComparisonsPage'
+import ReportsPage from './pages/ReportsPage'
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -41,8 +44,12 @@ export default function App() {
           <Route path="/portfolios/new" element={<PageTransition><PortfolioBuilderPage /></PageTransition>} />
           <Route path="/portfolios/:id" element={<PageTransition><PortfolioDetailPage /></PageTransition>} />
           <Route path="/models" element={<PageTransition><ModelPortfoliosPage /></PageTransition>} />
+          <Route path="/portfolios/:id/xray" element={<PageTransition><XRayPage /></PageTransition>} />
           <Route path="/manage" element={<PageTransition><ManagePage /></PageTransition>} />
           <Route path="/manage/rebalance/:id" element={<PageTransition><RebalancePreviewPage /></PageTransition>} />
+          <Route path="/comparisons" element={<PageTransition><ComparisonsPage /></PageTransition>} />
+          <Route path="/comparisons/new" element={<PageTransition><ComparisonsPage /></PageTransition>} />
+          <Route path="/reports" element={<PageTransition><ReportsPage /></PageTransition>} />
           <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
           <Route path="/charts" element={<PageTransition><ChartDemo /></PageTransition>} />
         </Routes>

@@ -190,6 +190,18 @@ export interface RiskQuestionnaire {
   completed_at?: string
 }
 
+export interface Proposal {
+  id: string
+  client_id: string
+  comparison_id?: string
+  title: string
+  status: 'draft' | 'generated' | 'sent' | 'viewed'
+  file_url?: string
+  client?: Client
+  created_at: string
+  updated_at?: string
+}
+
 export interface CashFlowEvent {
   id: string
   portfolio_id: string

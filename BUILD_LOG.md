@@ -16,3 +16,9 @@
 - Files: backend/app/models/base.py (23 models, all enums), alembic/versions/ac6caa0a2275_initial_schema.py
 - Verification: python -c "from app.models import *" ✓, alembic upgrade head ✓, 24 tables in PostgreSQL ✓
 - Issues: None
+
+## [2026-03-09 09:45] Phase 3 — CRM Core
+- Status: COMPLETE
+- Files: backend/app/schemas/ (clients, users, common), backend/app/api/ (clients, documents, dashboard, users), backend/seed.py, frontend/src/pages/ (Dashboard, ClientsPage, ClientDetailPage, SettingsPage), frontend/src/App.tsx
+- Verification: GET /api/clients → 15 clients ✓, GET /api/dashboard/stats → {total_clients:15, total_aum:28525000} ✓, frontend build ✓
+- Issues: None

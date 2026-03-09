@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api import clients, documents, dashboard, users
+
 app = FastAPI(
     title="VISE Platform API",
     version="1.0.0",
@@ -14,6 +16,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(clients.router)
+app.include_router(documents.router)
+app.include_router(dashboard.router)
+app.include_router(users.router)
 
 
 @app.get("/api/health")

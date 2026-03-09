@@ -4,6 +4,9 @@ import { PageTransition } from './components/ui/PageTransition'
 import { Sidebar } from './components/layout/Sidebar'
 import { TopBar } from './components/layout/TopBar'
 import Dashboard from './pages/Dashboard'
+import ClientsPage from './pages/ClientsPage'
+import ClientDetailPage from './pages/ClientDetailPage'
+import SettingsPage from './pages/SettingsPage'
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -25,6 +28,9 @@ export default function App() {
       <AppLayout>
         <Routes>
           <Route path="/" element={<PageTransition><Dashboard /></PageTransition>} />
+          <Route path="/clients" element={<PageTransition><ClientsPage /></PageTransition>} />
+          <Route path="/clients/:id" element={<PageTransition><ClientDetailPage /></PageTransition>} />
+          <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
         </Routes>
       </AppLayout>
     </ThemeProvider>

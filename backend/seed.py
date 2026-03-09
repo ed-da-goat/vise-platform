@@ -32,6 +32,11 @@ from app.models.base import (
     RiskQuestionnaire,
     Workflow,
     TriggerType,
+    ActivityLog,
+    Trade,
+    TradeTypeEnum,
+    TradeReason,
+    TradeStatus,
 )
 
 # Fixed UUIDs so seed is idempotent and can be referenced by other seed scripts
@@ -1527,6 +1532,137 @@ def seed_workflows():
         db.close()
 
 
+def seed_activity_logs():
+    from datetime import datetime, timedelta, timezone
+    db = SessionLocal()
+    try:
+        existing = db.query(ActivityLog).count()
+        if existing > 0:
+            print(f"Activity logs already exist ({existing}), skipping.")
+            return
+
+        # Get client and portfolio IDs
+        clients = db.query(Client).all()
+        portfolios = db.query(Portfolio).filter(Portfolio.client_id.isnot(None)).all()
+
+        actions = [
+            "Created client profile",
+            "Updated client information",
+            "Uploaded financial statement",
+            "Generated portfolio X-Ray",
+            "Ran rebalance preview",
+            "Executed rebalance trades",
+            "Completed risk questionnaire",
+            "Generated comparison report",
+            "Ran TLH scan",
+            "Harvested tax losses",
+            "Raised cash for distribution",
+            "Updated portfolio allocations",
+            "Reviewed portfolio drift",
+            "Scheduled quarterly review",
+            "Added new holding",
+        ]
+
+        now = datetime.now(timezone.utc)
+        logs = []
+        for i in range(35):
+            client = clients[i % len(clients)]
+            portfolio = portfolios[i % len(portfolios)] if portfolios else None
+            user_id = ED_USER_ID if i % 3 != 0 else SARAH_USER_ID
+            action = actions[i % len(actions)]
+            created = now - timedelta(days=i, hours=i % 8, minutes=i * 7 % 60)
+
+            log = ActivityLog(
+                user_id=user_id,
+                client_id=client.id,
+                portfolio_id=portfolio.id if portfolio else None,
+                action=action,
+                details={"source": "seed", "index": i},
+                created_at=created,
+            )
+            logs.append(log)
+
+        db.add_all(logs)
+        db.commit()
+        print(f"Seeded {len(logs)} activity log entries.")
+    finally:
+        db.close()
+
+
+def seed_trades():
+    from datetime import datetime, timedelta, timezone
+    db = SessionLocal()
+    try:
+        existing = db.query(Trade).count()
+        if existing > 0:
+            print(f"Trades already exist ({existing}), skipping.")
+            return
+
+        portfolios = db.query(Portfolio).filter(Portfolio.client_id.isnot(None)).all()
+        if not portfolios:
+            print("No portfolios found, skipping trades seed.")
+            return
+
+        now = datetime.now(timezone.utc)
+        trades_data = [
+            # Rebalance trades
+            {"ticker": "SPY", "name": "SPDR S&P 500 ETF", "type": "buy", "qty": 15, "price": 502.50, "reason": "rebalance"},
+            {"ticker": "AGG", "name": "iShares Core US Aggregate Bond", "type": "sell", "qty": 20, "price": 98.50, "reason": "rebalance"},
+            {"ticker": "VTI", "name": "Vanguard Total Stock Market", "type": "buy", "qty": 25, "price": 245.00, "reason": "rebalance"},
+            {"ticker": "BND", "name": "Vanguard Total Bond Market", "type": "buy", "qty": 30, "price": 72.00, "reason": "rebalance"},
+            # TLH trades
+            {"ticker": "ARKK", "name": "ARK Innovation ETF", "type": "sell", "qty": 50, "price": 45.00, "reason": "tlh", "gain": -1900.00},
+            {"ticker": "QQQM", "name": "Invesco NASDAQ 100 ETF", "type": "buy", "qty": 12, "price": 185.00, "reason": "tlh"},
+            {"ticker": "SOFI", "name": "SoFi Technologies", "type": "sell", "qty": 200, "price": 8.50, "reason": "tlh", "gain": -3400.00},
+            {"ticker": "VTI", "name": "Vanguard Total Stock Market", "type": "buy", "qty": 10, "price": 245.00, "reason": "tlh"},
+            # Cash raise trades
+            {"ticker": "AAPL", "name": "Apple Inc", "type": "sell", "qty": 10, "price": 178.00, "reason": "cash_raise", "gain": 350.00},
+            {"ticker": "MSFT", "name": "Microsoft Corp", "type": "sell", "qty": 5, "price": 415.00, "reason": "cash_raise", "gain": 500.00},
+            # Cash invest trades
+            {"ticker": "GOOGL", "name": "Alphabet Inc", "type": "buy", "qty": 8, "price": 142.00, "reason": "cash_invest"},
+            {"ticker": "SCHD", "name": "Schwab US Dividend Equity", "type": "buy", "qty": 20, "price": 78.00, "reason": "cash_invest"},
+            # Manual trades
+            {"ticker": "NVDA", "name": "NVIDIA Corp", "type": "buy", "qty": 5, "price": 880.00, "reason": "manual"},
+            {"ticker": "TSLA", "name": "Tesla Inc", "type": "sell", "qty": 15, "price": 175.00, "reason": "manual", "gain": -750.00},
+            # Initial trades
+            {"ticker": "VNQ", "name": "Vanguard Real Estate ETF", "type": "buy", "qty": 30, "price": 82.00, "reason": "initial"},
+            {"ticker": "GLD", "name": "SPDR Gold Shares", "type": "buy", "qty": 10, "price": 195.00, "reason": "initial"},
+            {"ticker": "VXUS", "name": "Vanguard Total International", "type": "buy", "qty": 40, "price": 56.00, "reason": "initial"},
+            {"ticker": "TLT", "name": "iShares 20+ Year Treasury", "type": "sell", "qty": 20, "price": 92.00, "reason": "rebalance", "gain": -860.00},
+            {"ticker": "COIN", "name": "Coinbase Global", "type": "sell", "qty": 25, "price": 160.00, "reason": "tlh", "gain": -2500.00},
+            {"ticker": "IVV", "name": "iShares Core S&P 500", "type": "buy", "qty": 18, "price": 505.00, "reason": "rebalance"},
+            {"ticker": "META", "name": "Meta Platforms", "type": "buy", "qty": 3, "price": 490.00, "reason": "manual"},
+            {"ticker": "AMD", "name": "Advanced Micro Devices", "type": "sell", "qty": 10, "price": 155.00, "reason": "restriction"},
+            {"ticker": "ITOT", "name": "iShares Core S&P Total US", "type": "buy", "qty": 15, "price": 108.00, "reason": "tlh"},
+        ]
+
+        trades = []
+        for i, td in enumerate(trades_data):
+            portfolio = portfolios[i % len(portfolios)]
+            trade = Trade(
+                portfolio_id=portfolio.id,
+                trade_type=TradeTypeEnum(td["type"]),
+                ticker=td["ticker"],
+                security_name=td["name"],
+                quantity=td["qty"],
+                price=td["price"],
+                total_value=round(td["qty"] * td["price"], 2),
+                reason=TradeReason(td["reason"]),
+                realized_gain_loss=td.get("gain"),
+                status=TradeStatus.executed,
+                executed_at=now - timedelta(days=i * 2, hours=i % 12),
+                created_by=ED_USER_ID if i % 2 == 0 else SARAH_USER_ID,
+                created_at=now - timedelta(days=i * 2, hours=i % 12),
+            )
+            trades.append(trade)
+
+        db.add_all(trades)
+        db.commit()
+        print(f"Seeded {len(trades)} trades.")
+    finally:
+        db.close()
+
+
 if __name__ == "__main__":
     seed()
     seed_model_portfolios()
@@ -1535,3 +1671,5 @@ if __name__ == "__main__":
     seed_tlh_replacement_pairs()
     seed_questionnaires()
     seed_workflows()
+    seed_activity_logs()
+    seed_trades()

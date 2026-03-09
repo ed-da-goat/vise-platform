@@ -70,3 +70,18 @@
 - Files: backend/app/schemas/workflows.py, backend/app/services/workflow_engine.py, backend/app/api/workflows.py, backend/seed.py (4 workflow templates), frontend/src/pages/WorkflowsPage.tsx
 - Verification: GET /api/workflows → 4 workflows ✓, POST /api/workflows/{id}/run → completed ✓, frontend build ✓
 - Issues: None
+
+## [2026-03-09 12:00] Phase 12 — Polish + Deploy
+- Status: COMPLETE
+- Files: nginx/nginx.conf, start.sh, stop.sh, README.md, seed.py (activity logs + trades)
+- Verification:
+  - All 15 API endpoints return 200 ✓
+  - Frontend tsc + vite build pass ✓ (1.04MB JS, 11KB CSS)
+  - Seed data: 15 clients, 5 portfolios, 5 models, 35 activity logs, 23 trades, 25 ETF constituents, 16 TLH pairs, 1 questionnaire template, 4 workflows ✓
+  - Dashboard: 15 clients, $28,525,000 AUM, 5 portfolios ✓
+  - start.sh / stop.sh scripts ready ✓
+  - nginx.conf configured ✓
+  - README.md with complete setup guide ✓
+- Issues: Bundle size warning (expected with Recharts+D3, not a blocker)
+
+## BUILDCOMPLETE
